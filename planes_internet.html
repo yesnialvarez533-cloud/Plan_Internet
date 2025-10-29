@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planes Internet</title>
+</head>
+<body>
+    <style>
+        body{
+            font-family:Arial, Helvetica, sans-serif;
+            background-color: rgb(175, 219, 248);
+            color:black;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .descuento{
+            color: rgb(69, 161, 59);
+        }
+
+        .factura {
+            background-color: white;
+            border: 2px solid black;
+            border-radius: 10px;
+            width: 40%;              
+            min-width: 300px;        
+            margin: 30px auto;       
+            padding: 20px;
+            text-align: left;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2); 
+        }
+
+        .factura h2 {
+            text-align: center;
+            font-family: Georgia, 'Times New Roman', Times, serif;
+            color: black;
+            border-bottom: 2px solid black;
+            padding-bottom: 5px;
+            margin-bottom: 10px;
+        }
+
+        .factura p {
+            margin: 6px 0;
+        }
+
+    </style>
+
+    <h1>Planes de Internet</h1>
+    <br>
+    <script>
+        let nombre = (prompt("¿Hola, cual es su nombre?"));
+        let tipo = parseInt (prompt("Ingrese el tipo de plan (1:Basico, 2:Estandar, 3:Premium)"));
+        let meses = parseInt (prompt("Ingrese el numero de meses que desea contratar"));
+        let valor;
+        let nombrePlan;
+
+        switch (tipo){
+            case 1:
+                valor=40000;
+                nombrePlan = "básico";
+                break;
+            case 2:
+                valor=70000;
+                nombrePlan = "estandar";
+                break;
+            case 3:
+                valor=100000;
+                nombrePlan = "premium";
+                break;
+            default: 
+                document.writeln("Tipo de plan no valido");
+                break;
+        }
+
+        if(tipo===1 ) {
+            document.writeln("El tipo de plan que utilizo " + nombre + " fue plan basico su valor es 40000");
+        } else if (tipo ===2) {
+            document.write("El tipo de plan que utilizo " + nombre + " fue plan estandar su valor es 70000");
+        } else {
+            document.write("El tipo de plan que utilizo " + nombre + " fue plan premium su valor es 100000");
+        }
+           
+        let descuento = 0;
+
+        if(meses >=6 && meses <=12) {
+            descuento = valor * 0.1;
+            document.writeln("<p class='descuento'>Por adquirir un plan de 6  o mas meses el descuento aplicado fue del 10%</p><br>");
+        } else if (meses >=12) {
+            descuento = valor * 0.2;
+            document.writeln("<p class='descuento'>Por adquirir un plan de 12 o mas meses el descuento aplicado fue del 20%</p><br>");
+        } else {
+            document.write(" No se aplica descuento<br>");
+        }
+
+        let total = valor - descuento;
+        document.writeln(" El cliente " + nombre + " adquirio un plan " + nombrePlan + " con un valor mensual de " + valor + " por " + meses + " meses, el descuento aplicado fue de " + descuento + " con un valor total a pagar de  :$ " + total);
+
+        document.writeln("<div class='factura'>");
+        document.writeln("<h2>Resumen de Factura</h2>");
+        document.writeln("<p><b>Cliente:</b> " + nombre + "</p>");
+        document.writeln("<p><b>Plan contratado:</b> " + nombrePlan + "</p>");
+        document.writeln("<p><b>Valor mensual:</b> $" + valor + "</p>");
+        document.writeln("<p><b>Meses contratados:</b> " + meses + "</p>");
+        document.writeln("<p><b>Descuento aplicado:</b> $" + descuento + "</p>");
+        document.writeln("<p><b>Total a pagar</b>: $" + total + "</p>");
+        document.writeln("</div>");
+
+    
+    </script>
+    
+</body>
+</html>
