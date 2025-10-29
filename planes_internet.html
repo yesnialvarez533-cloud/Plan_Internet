@@ -93,7 +93,7 @@
             document.write(" No se aplica descuento<br>");
         }
 
-        let total = valor - descuento;
+        let total = (valor * meses) - descuento;
         document.writeln(" El cliente " + nombre + " adquirio un plan " + nombrePlan + " con un valor mensual de " + valor + " por " + meses + " meses, el descuento aplicado fue de " + descuento + " con un valor total a pagar de  :$ " + total);
 
         document.writeln("<div class='factura'>");
@@ -110,4 +110,5 @@
     </script>
     
 </body>
+
 </html>
